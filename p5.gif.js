@@ -1,13 +1,13 @@
 // this is a slightly modified version of buzzfeed's SuperGif (https://github.com/buzzfeed/libgif-js)
 // which is based on shachaf's jsgif (https://github.com/shachaf/jsgif)
 (function(root, factory) {
+  var SuperGif = factory();
   if (typeof define === 'function' && define.amd) {
-    define([], factory);
+    define([], function() { return SuperGif; });
   } else if (typeof exports === 'object') {
-    module.exports = factory();
-  } else {
-    root.SuperGif = factory();
+    module.exports = SuperGif;
   }
+  root.SuperGif = SuperGif;
 }(this, function() {
   // Generic functions
   var bitsToNum = function(ba) {
